@@ -460,6 +460,17 @@ Techniques:
         - Any number of dust fluids coupled to the gas through stiff drag
         - Kernels written once with [KernelAbstractions.jl](https://github.com/JuliaGPU/KernelAbstractions.jl) run on CPUs and NVIDIA, AMD, Apple, and Intel GPUs, with optional GPU-aware MPI
       astropy: []
+    Mera.jl:
+      repo: "https://github.com/ManuelBehrendt/Mera.jl"
+      doc: "https://manuelbehrendt.github.io/Mera.jl/stable/"
+      tagline: "Analyse RAMSES simulations in Julia: gas, particles, gravity, radiation, clumps and sinks"
+      descr: |
+        - Reads RAMSES adaptive mesh and particle outputs into Julia tables, with any quantity in physical units
+        - Regions of any shape that count a cut cell by the share inside, filters on any quantity, profiles and clump catalogues
+        - Maps from any viewing angle, volume renderings and movies, and Mera files that reload much faster than the raw output
+        - Every saved result gets a provenance record (package versions, checksums of the run's input files) for FAIR data
+        - Rewrites RAMSES outputs bit for bit, so a run can restart on any number of MPI processes
+      astropy: []
 Statistics:
   Uncertainty:
     Measurements.jl:
@@ -770,15 +781,6 @@ Utilities:
         - ImageFiltering implements blurring, sharpening, gradient computation, and other linear filtering operations, as well nonlinear filters like min/max
       astropy:
         - "astropy.convolution"
-    Mera.jl:
-      repo: "https://github.com/ManuelBehrendt/Mera.jl"
-      doc: "https://manuelbehrendt.github.io/Mera.jl/stable/"
-      tagline: "Working with large hydrodynamical simulation data"
-      descr: |
-        - Loading, writing, analysing 3D AMR/uniform-grid and N-body data sets
-        - Memory lightweight data processing within a database framework
-        - Many predefined functions and examples
-      astropy: []
     PairPlots.jl:
       repo: "https://github.com/sefffal/PairPlots.jl"
       doc: "https://sefffal.github.io/PairPlots.jl/dev/"
