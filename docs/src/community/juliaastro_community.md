@@ -19,6 +19,7 @@ See below for our and other aero/astro-related organizations in Julia.
 - [JuliaSpace](https://github.com/JuliaSpace) - astrodynamics and satellite mission planning
 - [EHTJulia](https://github.com/EHTJulia) - high-resolution radio interferometry
 - [CosmologicalEmulators](https://github.com/CosmologicalEmulators) - emulate cosmological observables
+- [JuliaSpacePhysics](https://github.com/JuliaSpacePhysics) - space physics and heliophysics
 
 
 ## Contributing
