@@ -94,6 +94,9 @@
 <url><loc>https://JuliaAstro.org/EarthOrientation/stable/search/</loc></url>
 <url><loc>https://JuliaAstro.org/EarthOrientation/stable/tutorial/</loc></url>
 <url><loc>https://JuliaAstro.org/FITSFiles/stable/</loc></url>
+<url><loc>https://JuliaAstro.org/FITSFiles/stable/cards/</loc></url>
+<url><loc>https://JuliaAstro.org/FITSFiles/stable/compression/</loc></url>
+<url><loc>https://JuliaAstro.org/FITSFiles/stable/wcs/</loc></url>
 <url><loc>https://JuliaAstro.org/FITSIO/stable/</loc></url>
 <url><loc>https://JuliaAstro.org/FITSIO/stable/api/</loc></url>
 <url><loc>https://JuliaAstro.org/Healpix/stable/</loc></url>
