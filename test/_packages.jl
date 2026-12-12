@@ -1,5 +1,8 @@
 function test_packages(mode)
-    Pkg.activate(; temp = true)
+    # Julia names compiled files by environment path, so a random one bloats the CI cache
+    env = joinpath(tempdir(), "juliaastro_$(mode)")
+    rm(env; force = true, recursive = true)
+    Pkg.activate(env)
     @testset "Compatibility - $(mode)" begin
         for (p_name, package) in packages_juliaastro
             @info string("Adding: ", p_name)
