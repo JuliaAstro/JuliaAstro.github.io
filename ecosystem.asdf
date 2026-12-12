@@ -403,7 +403,7 @@ Techniques:
       astropy: []
     MeasurementSets.jl:
       repo: "https://github.com/JuliaAstro/MeasurementSets.jl"
-      doc: "https://juliaastro.org/MeasurementSets/stable/"
+      doc: "https://juliaastro.org/MeasurementSets/dev/"
       tagline: "A pure-Julia reader and writer for the Measurement Set v2 (casacore CTDS) radio-interferometry format"
       descr: |
         - Reads and writes MS v2 directories with no C-library dependency: every casacore storage manager and virtual column engine, MultiFile / MultiHDF5 containers, RefTable / ConcatTable, and a TaQL-lite query engine

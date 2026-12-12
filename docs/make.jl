@@ -1,5 +1,5 @@
 using Revise, MultiDocumenter, Documenter, DemoCards
-using LibGit2, Pkg, TOML, UUIDs, Downloads, Glob
+using LibGit2, Pkg, TOML, UUIDs, Downloads
 
 Revise.revise()
 
@@ -53,7 +53,8 @@ makedocs(
     format = Documenter.HTML(;
         mathengine,
         prettyurls = true,
-        canonical = "https://JuliaAstro.org/",
+        # Served from `/home/` in the aggregate site
+        canonical = "https://JuliaAstro.org/home/",
         assets = String[
             "assets/styles.css",
             "assets/favicon.ico",
@@ -169,7 +170,8 @@ MultiDocumenter.make(
     docs;
     assets_dir = "docs/src/assets",
     search_engine = MultiDocumenter.SearchConfig(
-        index_versions = ["stable"],
+        # First match wins; "." covers our unversioned `home/` pages
+        index_versions = ["stable", "dev", "."],
         engine = MultiDocumenter.FlexSearch
     ),
     rootpath = "/",
@@ -178,10 +180,6 @@ MultiDocumenter.make(
     sitemap = true,
 )
 @info "Aggregate build complete"
-
-# Cleanup
-rm.(glob(joinpath("*", "dev"), outpath); recursive=true)
-rm.(glob(joinpath("*", "latest*"), outpath); recursive=true)
 
 # Add funding.json to build folder
 @info "Copying over funding.json"
