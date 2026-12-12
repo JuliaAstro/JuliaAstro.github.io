@@ -3,7 +3,15 @@ name: Test JuliaAstro (dev)
 on:
   push:
     branches: [main]
+    paths: &paths
+      - "ecosystem.asdf"
+      - "Project.toml"
+      - "src/**"
+      - "test/**"
+      - ".github/workflows/CI.yml"
+      - ".github/workflows/CI_dev.yml"
   pull_request:
+    paths: *paths
   schedule:
     - cron:  '15 2 * * *' # 2:15 AM UTC every day
 

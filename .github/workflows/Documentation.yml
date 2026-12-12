@@ -15,12 +15,18 @@ jobs:
   docs:
     name: build
     runs-on: ubuntu-latest
+    env:
+      # Runner CPUs vary, and native caches can be rejected on a different one
+      JULIA_CPU_TARGET: generic
     steps:
       - uses: actions/checkout@v7
       - uses: julia-actions/setup-julia@v3
         with:
           version: "1"
       - uses: julia-actions/cache@v3
+        with:
+          # Mixing native caches with the generic target breaks precompilation
+          cache-name: julia-cache;workflow=${{ github.workflow }};job=${{ github.job }};cpu=generic
       - name: Add AstroRegistry
         shell: julia --project=. --color=yes {0}
         run: |
