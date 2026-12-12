@@ -15,6 +15,7 @@ Domain:
       repo: "https://github.com/JuliaAstro/CALCEPH.jl"
       doc: "https://juliaastro.org/CALCEPH/stable/"
       tagline: "A wrapper to CALCEPH: IMCCE planetary ephemeris access library"
+      wrapper: true
       descr: |
         - This is a julia wrapper for [CALCEPH](https://www.imcce.fr/inpop/calceph/) a C library for reading planetary ephemeris files, such as [INPOPxx](https://www.imcce.fr/inpop), JPL DExxx and SPICE ephemeris files
         - [CALCEPH](https://www.imcce.fr/inpop/calceph/) C library is developed by [IMCCE](https://www.imcce.fr/)
@@ -66,6 +67,7 @@ Domain:
       repo: "https://github.com/JuliaAstro/SPICE.jl"
       doc: "https://juliaastro.org/SPICE/stable/"
       tagline: "SPICE data retrieval and usage"
+      wrapper: true
       descr: |
         - Wrapper for [CSPICE](https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/index.html)
         - Read SPICE data files and compute derived observation geometry such as altitude, latitude/longitude and lighting angles
@@ -154,6 +156,7 @@ Domain:
       repo: "https://github.com/hersle/CLASS.jl"
       doc: "https://github.com/hersle/CLASS.jl?tab=readme-ov-file#classjl"
       tagline: "Julia wrapper for the cosmological Boltzmann solver [CLASS](http://class-code.net/)"
+      wrapper: true
       descr: |
         - Lightweight problem/solution wrapper around CLASS input/output files.
         - Reads CLASS output files to [DataFrames](https://github.com/JuliaData/DataFrames.jl).
@@ -317,6 +320,7 @@ Techniques:
       repo: "https://github.com/JuliaAstro/WCS.jl"
       doc: "https://juliaastro.org/WCS/stable/"
       tagline: "World Coordinate System transformations"
+      wrapper: true
       descr: |
         - Wrapper for [wcslib](https://www.atnf.csiro.au/people/mcalabre/WCS/wcslib/)
       astropy:
@@ -397,6 +401,7 @@ Techniques:
       repo: "https://github.com/JuliaAPlavin/Difmap.jl"
       doc: "https://aplavin.github.io/Difmap.jl/test/examples.html"
       tagline: "Wrapper for the Difmap program used in synthesis imaging"
+      wrapper: true
       descr: |
         - Execute [Difmap](http://www.ascl.net/1103.001) scripts, handle inputs/outputs and logs
         - Display images and plots from Difmap in interactive Julia environments
@@ -413,6 +418,7 @@ Techniques:
       repo: "https://github.com/emmt/OIFITS.jl"
       doc: "https://github.com/emmt/OIFITS.jl?tab=readme-ov-file#support-for-oi-fits-data-in-julia"
       tagline: "Support for OI-FITS"
+      wrapper: true
       descr: |
         - Read and write OI-FITS optical interferometry data format
       astropy:
@@ -599,6 +605,7 @@ Utilities:
       repo: "https://github.com/JuliaAstro/CFITSIO.jl"
       doc: "https://juliaastro.org/CFITSIO/stable/"
       tagline: "Reading and writing FITS files"
+      wrapper: true
       descr: |
         - Low-level wrapper for [cfitsio](https://heasarc.gsfc.nasa.gov/fitsio/)
         - The c interface can be directly accessed with the [CFITSIO_jll package](https://juliapackaging.github.io/BinaryBuilder.jl/dev/jll/)
@@ -616,6 +623,7 @@ Utilities:
       repo: "https://github.com/emmt/EasyFITS.jl"
       doc: "https://emmt.github.io/EasyFITS.jl/dev"
       tagline: "Using FITS files made easier for Julia"
+      wrapper: true
       descr: |
         - EasyFITS is a [Julia](https://julialang.org/) package designed to make it easier to read and write data in [FITS](https://fits.gsfc.nasa.gov/fits_standard.html) format without sacrificing performances, flexibility, or readability.
       astropy:
@@ -632,6 +640,7 @@ Utilities:
       repo: "https://github.com/JuliaAstro/FITSIO.jl"
       doc: "https://juliaastro.org/FITSIO/stable/"
       tagline: "Reading and writing FITS files"
+      wrapper: true
       descr: |
         - Interact with header data units (HDUs), FITS headers, and FITS data: both images and tables
         - FITS tables follow the [Tables.jl](https://github.com/JuliaData/Tables.jl) interface, allowing seamless integration with the rich data ecosystem, like [CSV.jl](https://github.com/JuliaData/CSV.jl), [DataFrames.jl](https://github.com/JuliaData/DataFrames.jl), etc.
@@ -715,6 +724,7 @@ Utilities:
       repo: "https://github.com/JuliaAstro/Casacore.jl"
       doc: "https://juliaastro.org/Casacore/stable/"
       tagline: "A high level Julia interface to Casacore"
+      wrapper: true
       descr: |
         - Wrapper for [casacore](http://casacore.github.io/casacore/)
         - Uses [casacorecxx](https://github.com/JuliaBinaryWrappers/casacorecxx_jll.jl) which uses [CxxWrap](https://github.com/JuliaInterop/CxxWrap.jl) to wrap the C++ Casacore codebase. These raw objects and methods are available in `Casacore.LibCasacore`

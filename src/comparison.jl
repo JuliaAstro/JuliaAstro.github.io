@@ -31,6 +31,66 @@ function package_section(t, astropy_module, astropy_url)
     stake!(io)
 end
 
+function package_table(t, modules)
+    sections = join(package_section(t, name, url) * "\n" for (name, url) in modules)
+    return """
+    ```@raw html
+    <table class="compare">
+      <thead>
+        <tr>
+          <th>Python</th>
+          <th>Julia</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+
+    $(sections)  </tbody>
+    </table>
+    ```
+    """
+end
+
+const DATA_STRUCTURES = [
+    "astropy.constants" => "https://docs.astropy.org/en/stable/constants/index.html",
+    "astropy.units" => "https://docs.astropy.org/en/stable/units/index.html",
+    "astropy.nddata" => "https://docs.astropy.org/en/stable/nddata/index.html",
+    "astropy.table" => "https://docs.astropy.org/en/stable/table/index.html",
+    "astropy.time" => "https://docs.astropy.org/en/stable/time/index.html",
+    "astropy.timeseries" => "https://docs.astropy.org/en/stable/timeseries/index.html",
+    "astropy.coordinates" => "https://docs.astropy.org/en/stable/coordinates/index.html",
+    "astropy.wcs" => "https://docs.astropy.org/en/stable/wcs/index.html",
+    "astropy.modeling" => "https://docs.astropy.org/en/stable/modeling/index.html",
+    "astropy.uncertainty" => "https://docs.astropy.org/en/stable/uncertainty/index.html",
+]
+
+const FILES_IO = [
+    "astropy.io.fits" => "https://docs.astropy.org/en/stable/io/fits/index.html",
+    "astropy.io.ascii" => "https://docs.astropy.org/en/stable/io/ascii/index.html",
+    "astropy.io.votable" => "https://docs.astropy.org/en/stable/io/votable/index.html",
+    "astropy.samp" => "https://docs.astropy.org/en/stable/samp/index.html",
+]
+
+const COMPUTATIONS = [
+    "astropy.cosmology" => "https://docs.astropy.org/en/stable/cosmology/index.html",
+    "astropy.convolution" => "https://docs.astropy.org/en/stable/convolution/index.html",
+    "astropy.utils.iers" => "https://docs.astropy.org/en/stable/utils/iers.html",
+    "astropy.visualization" => "https://docs.astropy.org/en/stable/visualization/index.html",
+    "astropy.stats" => "https://docs.astropy.org/en/stable/stats/index.html",
+]
+
+const COORDINATED = [
+    "asdf-astropy" => "https://asdf-astropy.readthedocs.io/en/latest/",
+    "astropy-healpix" => "https://astropy-healpix.readthedocs.io/",
+    "astroquery" => "https://astroquery.readthedocs.io/",
+    "ccdproc" => "https://ccdproc.readthedocs.io/",
+    "photutils" => "https://photutils.readthedocs.io/",
+    "regions" => "https://astropy-regions.readthedocs.io/",
+    "reproject" => "https://reproject.readthedocs.io/",
+    "specreduce" => "https://specreduce.readthedocs.io/",
+    "specutils" => "https://specutils.readthedocs.io/",
+]
+
 function page_compare(t)
     fpath = joinpath(dirname(@__DIR__), "docs", "src", "comparison.md")
 
@@ -47,117 +107,15 @@ function page_compare(t)
 
         ### Data structures and transformations
 
-        ```@raw html
-        <table class="compare">
-          <thead>
-            <tr>
-              <th>Python</th>
-              <th>Julia</th>
-              <th>Description</th>
-            </tr>
-          </thead>
-          <tbody>\n
-        """)
-
-        write(io, package_section(t, "astropy.constants", "https://docs.astropy.org/en/stable/constants/index.html"), "\n")
-        write(io, package_section(t, "astropy.units", "https://docs.astropy.org/en/stable/units/index.html"), "\n")
-        write(io, package_section(t, "astropy.nddata", "https://docs.astropy.org/en/stable/nddata/index.html"), "\n")
-        write(io, package_section(t, "astropy.table", "https://docs.astropy.org/en/stable/table/index.html"), "\n")
-        write(io, package_section(t, "astropy.time", "https://docs.astropy.org/en/stable/time/index.html"), "\n")
-        write(io, package_section(t, "astropy.timeseries", "https://docs.astropy.org/en/stable/timeseries/index.html"), "\n")
-        write(io, package_section(t, "astropy.coordinates", "https://docs.astropy.org/en/stable/coordinates/index.html"), "\n")
-        write(io, package_section(t, "astropy.wcs", "https://docs.astropy.org/en/stable/wcs/index.html"), "\n")
-        write(io, package_section(t, "astropy.modeling", "https://docs.astropy.org/en/stable/modeling/index.html"), "\n")
-        write(io, package_section(t, "astropy.uncertainty", "https://docs.astropy.org/en/stable/uncertainty/index.html"), "\n")
-
-        write(io, """
-          </tbody>
-        </table>
-        ```\n
-        """,)
-
-        write(io, """
+        $(package_table(t, DATA_STRUCTURES))
         ### Files, I/O, and Communication
 
-        ```@raw html
-        <table class="compare">
-          <thead>
-            <tr>
-              <th>Python</th>
-              <th>Julia</th>
-              <th>Description</th>
-            </tr>
-          </thead>
-          <tbody>\n
-        """)
-
-        write(io, package_section(t, "astropy.io.fits", "https://docs.astropy.org/en/stable/io/fits/index.html"), "\n")
-        write(io, package_section(t, "astropy.io.ascii", "https://docs.astropy.org/en/stable/io/ascii/index.html"), "\n")
-        write(io, package_section(t, "astropy.io.votable", "https://docs.astropy.org/en/stable/io/votable/index.html"), "\n")
-        write(io, package_section(t, "astropy.samp", "https://docs.astropy.org/en/stable/samp/index.html"), "\n")
-
-        write(io, """
-          </tbody>
-        </table>
-        ```\n
-        """)
-
-        write(io, """
+        $(package_table(t, FILES_IO))
         ### Computations and Utilities
 
-        ```@raw html
-        <table class="compare">
-          <thead>
-            <tr>
-              <th>Python</th>
-              <th>Julia</th>
-              <th>Description</th>
-            </tr>
-          </thead>
-          <tbody>\n
-        """)
-
-        write(io, package_section(t, "astropy.cosmology", "https://docs.astropy.org/en/stable/cosmology/index.html"), "\n")
-        write(io, package_section(t, "astropy.convolution", "https://docs.astropy.org/en/stable/convolution/index.html"), "\n")
-        write(io, package_section(t, "astropy.utils.iers", "https://docs.astropy.org/en/stable/utils/iers.html"), "\n")
-        write(io, package_section(t, "astropy.visualization", "https://docs.astropy.org/en/stable/visualization/index.html"), "\n")
-        write(io, package_section(t, "astropy.stats", "https://docs.astropy.org/en/stable/stats/index.html"), "\n")
-
-        write(io, """
-          </tbody>
-        </table>
-        ```\n
-        """)
-
-        write(io, """
+        $(package_table(t, COMPUTATIONS))
         ## Astropy [coordinated packages](https://www.astropy.org/affiliated/#coordinated-package-list)
 
-        ```@raw html
-        <table class="compare">
-          <thead>
-            <tr>
-              <th>Python</th>
-              <th>Julia</th>
-              <th>Description</th>
-            </tr>
-          </thead>
-          <tbody>\n
-        """)
-
-        write(io, package_section(t, "asdf-astropy", "https://asdf-astropy.readthedocs.io/en/latest/"), "\n")
-        write(io, package_section(t, "astropy-healpix", "https://astropy-healpix.readthedocs.io/"), "\n")
-        write(io, package_section(t, "astroquery", "https://astroquery.readthedocs.io/"), "\n")
-        write(io, package_section(t, "ccdproc", "https://ccdproc.readthedocs.io/"), "\n")
-        write(io, package_section(t, "photutils", "https://photutils.readthedocs.io/"), "\n")
-        write(io, package_section(t, "regions", "https://astropy-regions.readthedocs.io/"), "\n")
-        write(io, package_section(t, "reproject", "https://reproject.readthedocs.io/"), "\n")
-        write(io, package_section(t, "specreduce", "https://specreduce.readthedocs.io/"), "\n")
-        write(io, package_section(t, "specutils", "https://specutils.readthedocs.io/"), "\n")
-
-        write(io, """
-          </tbody>
-        </table>
-        ```
-        """)
+        $(package_table(t, COORDINATED))""")
     end
 end
