@@ -156,6 +156,9 @@ MultiDocumenter.make(
 )
 @info "Aggregate build complete"
 
+# Only needed at build time, to generate `search-data/`
+rm(joinpath(outpath, "index.json"); force = true)
+
 # Add funding.json to build folder
 @info "Copying over funding.json"
 cp("docs/src/funding.json", "docs/build/funding.json"; force = true)
