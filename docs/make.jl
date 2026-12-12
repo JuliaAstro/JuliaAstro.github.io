@@ -1,5 +1,10 @@
+# This make file compiles the documentation for the JuliaAstro website.
+# It consists of the usual documenter structure, but also follows the approach
+# of the SciML docs page https://github.com/SciML/SciMLDocs/blob/main/docs/make.jl
+# by generating nested documentation for packages under the JuliaAstro organization.
+# That way, docs for all packages are browsable and searchable in one place!
+
 using Revise, MultiDocumenter, Documenter, DemoCards
-using LibGit2, Pkg, TOML, UUIDs, Downloads
 
 Revise.revise()
 
@@ -20,15 +25,6 @@ outpath =  ("--temp" in ARGS) ? mktempdir(; cleanup=false) : joinpath(@__DIR__, 
 
 # Case studies
 case_studies, postprocess_cb, case_studies_assets = makedemos("case_studies")
-
-# This make file compiles the documentation for the JuliaAstro website.
-# It consists of the usual documenter structure, but also follows the approach
-# of the SciML docs page https://github.com/SciML/SciMLDocs/blob/main/docs/make.jl
-# by generating nested documentation for packages under the JuliaAstro organization.
-# That way, docs for all packages are browsable and searchable in one place!
-
-clonedir = ("--temp" in ARGS) ? mktempdir(; cleanup=false) : joinpath(@__DIR__, "clones")
-outpath =  ("--temp" in ARGS) ? mktempdir(; cleanup=false) : joinpath(@__DIR__, "build")
 
 @info """
 Cloning packages into: $(clonedir)
@@ -81,17 +77,6 @@ makedocs(
 
 postprocess_cb()
 
-# Differentiate between pure Julia and wrapper packages
-wrapper_packages = [
-    "Casacore",
-    "CFITSIO",
-    "JuliaAPlavin/Difmap",
-    "emmt/EasyFITS",
-    "FITSIO",
-    "emmt/OIFITS",
-    "WCS",
-]
-
 function pages_url(repo)
     m = match(r"^https://github\.com/([^/]+)/([^/]+?)(?:\.git)?/?$", repo)
     if isnothing(m)
@@ -104,11 +89,7 @@ end
 function generate_multidoc_refs((name, p); clonedir=clonedir)
     package_path = string(chopsuffix(name, ".jl"))
     package_label = chopsuffix(JuliaAstroDocs.display_name(name, p), ".jl")
-    package_name = if package_label in wrapper_packages
-        "◯ " * package_label
-    else
-        "⬤ " * package_label
-    end
+    package_name = (get(p, "wrapper", false) ? "◯ " : "⬤ ") * package_label
     multidoc_type = if any(occursin.(("stable", "dev"), p["doc"])) && startswith(p["doc"], "https://juliaastro")
             "MultiDocRef"
         else
@@ -154,12 +135,6 @@ docs = [
     ]...,
 ]
 
-# This make file compiles the documentation for the JuliaAstro website.
-# It consists of the usual documenter structure, but also follows the approach
-# of the SciML docs page https://github.com/SciML/SciMLDocs/blob/main/docs/make.jl
-# by generating nested documentation for packages under the JuliaAstro organization.
-# That way, docs for all packages are browsable and searchable in one place!
-
 @info "Beginning aggregate build for JuliaAstro site"
 @info """
 Documentation clone directory: $(clonedir)
@@ -184,15 +159,6 @@ MultiDocumenter.make(
 # Add funding.json to build folder
 @info "Copying over funding.json"
 cp("docs/src/funding.json", "docs/build/funding.json"; force = true)
-
-# Download logo
-# assets_dir = joinpath(outpath, "assets")
-# mkpath(assets_dir)
-# Downloads.download(
-#     "https://raw.githubusercontent.com/JuliaAstro/JuliaAstro.github.io/refs/heads/main/docs/src/assets/logo.svg",
-#     joinpath(assets_dir, "logo.svg");
-#     verbose = true,
-# )
 
 @info "Deploying docs"
 deploydocs(;
