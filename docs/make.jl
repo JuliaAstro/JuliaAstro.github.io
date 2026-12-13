@@ -145,9 +145,8 @@ MultiDocumenter.make(
     docs;
     assets_dir = "docs/src/assets",
     search_engine = MultiDocumenter.SearchConfig(
-        # First match wins; "." covers our unversioned `home/` pages
-        index_versions = ["stable", "dev", "."],
-        engine = MultiDocumenter.FlexSearch
+        # Packages publish only `stable` (or `dev` if they have none), so "." covers them and our `home/` pages
+        index_versions = ["."],
     ),
     rootpath = "/",
     canonical_domain = "https://JuliaAstro.org/",
