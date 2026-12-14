@@ -4,7 +4,7 @@
 # by generating nested documentation for packages under the JuliaAstro organization.
 # That way, docs for all packages are browsable and searchable in one place!
 
-using Revise, MultiDocumenter, Documenter, DemoCards
+using Revise, MultiDocumenter, Documenter
 
 Revise.revise()
 
@@ -18,13 +18,13 @@ JuliaAstroDocs.page_ecosystem(ecosystem)
 # Sync comparison.md
 JuliaAstroDocs.page_compare(ecosystem)
 
+# Sync case_studies/
+JuliaAstroDocs.page_case_studies()
+
 # Aggregate documentation location
 clonedir = ("--temp" in ARGS) ? mktempdir(; cleanup=false) : joinpath(@__DIR__, "clones")
 # Build location
 outpath =  ("--temp" in ARGS) ? mktempdir(; cleanup=false) : joinpath(@__DIR__, "build")
-
-# Case studies
-case_studies, postprocess_cb, case_studies_assets = makedemos("case_studies")
 
 @info """
 Cloning packages into: $(clonedir)
@@ -54,7 +54,7 @@ makedocs(
         assets = String[
             "assets/styles.css",
             "assets/favicon.ico",
-            case_studies_assets,
+            "assets/case_studies.css",
         ],
         inventory_version = "",
         edit_link = "main",
@@ -63,7 +63,7 @@ makedocs(
         "Home" => "index.md",
         "Tutorials" => "tutorials.md",
         "Package Ecosystem" => "ecosystem.md",
-        case_studies,
+        "case_studies/index.md",
         "Comparison with Astropy" => "comparison.md",
         "Community" => [
             "community/juliaastro_community.md",
@@ -74,8 +74,6 @@ makedocs(
     warnonly = [:missing_docs],
 )
 @info "Initial build complete"
-
-postprocess_cb()
 
 function pages_url(repo)
     m = match(r"^https://github\.com/([^/]+)/([^/]+?)(?:\.git)?/?$", repo)

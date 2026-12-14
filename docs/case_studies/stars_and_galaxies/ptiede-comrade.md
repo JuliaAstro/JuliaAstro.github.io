@@ -1,6 +1,5 @@
 ---
 title: "Comrade: Composable Modeling of Radio Emission"
-id: "ptiede-comrade"
 description: "See how this team uses Julia to prepare for the next generation of black hole characterization missions."
 author: "[Paul Tiede](https://github.com/ptiede); [Kazu Akiyama](https://github.com/kazuakiyama); [Andy Nilipour](https://github.com/anilipour); [Rohan Dahale](https://github.com/rohandahale)"
 date: 2022-03-22

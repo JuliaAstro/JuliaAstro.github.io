@@ -1,6 +1,5 @@
 ---
 title: "Horizon-scale variability of M87* from 2017–2021 EHT observations"
-id: "ptiede-polarization"
 description: "See how this team uses Julia to detect an unexpected polarization flip in M87*."
 author: "[Paul Tiede](https://github.com/ptiede); [Kazu Akiyama](https://github.com/kazuakiyama); [Andy Nilipour](https://github.com/anilipour); [Rohan Dahale](https://github.com/rohandahale)"
 date: 2025-09-04
