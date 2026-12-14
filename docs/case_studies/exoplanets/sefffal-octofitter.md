@@ -1,6 +1,5 @@
 ---
 title: "Octofitter: Fast, Flexible, and Accurate Orbit Modeling to Detect Exoplanets"
-id: "sefffal-octofitter"
 description: "See how this team uses Julia to characterize exoplanets and their orbits with state-of-the-art Bayesian inference techniques."
 author: "[William Thompson](https://github.com/sefffal)"
 date: "2023-09-20"

@@ -1,6 +1,5 @@
 ---
 title: "`Aether.jl`: A High-Performance 3D MHD and Multifluid Dust Code Written in a Dynamic Language with an Interactive Human-AI Development Framework"
-id: "doraemonho-aether"
 description: "See how Julia runs production astrophysical MHD simulations on everything from an interactive notebook to thousands of GPUs on the Frontier exascale supercomputer."
 author: "[Ka Wai Ho](https://github.com/doraemonho)"
 date: 2026-08-14

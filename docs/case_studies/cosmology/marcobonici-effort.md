@@ -1,6 +1,5 @@
 ---
 title: "Effort.jl: a fast and differentiable emulator for the Effective Field Theory of the Large Scale Structure of the Universe"
-id: "marcobonici-effort"
 description: "See how this team uses Julia to emulate cosmological observables at the largest scales."
 author: "[CosmologicalEmulators/Effort.jl](https://github.com/marcobonici)"
 date: "2025-09-16"
