@@ -51,9 +51,7 @@ This is a great way to showcase how packages in the JuliaAstro and wider aero/as
 
 ```julia
 JuliaAstro.github.io/docs/case_studies/
-├── config.json
 ├── exoplanets
-│   ├── config.json
 │   ├── <author username>-<package name>.md
 │   └── sefffal-octofitter.md
 ├── index.md
@@ -62,10 +60,8 @@ JuliaAstro.github.io/docs/case_studies/
 
 Above is an example entry in the `exoplanets` section of the case studies page, which `JuliaAstroDocs.page_case_studies` (in `src/case_studies.jl`) turns into the gallery at build time. To summarize:
 
-* `index.md` is the main case-study page that all case study cards are displayed in, at its `{{{democards}}}` placeholder
-* The top-level `config.json` sets the order that each case study category (e.g., solar system, exoplanets, etc.) appears.
-* The second-level `config.json` sets the order that each case study within a given category will appear in
-* `<author username>-<package name>.md` is the main entry point to adding a new case study and follows the same naming convention used in the rest of this site. You can follow other case study markdown files in this directory (e.g., `sefffal-octofitter.md`) as a template. Its front matter supports `title`, `id`, `description` (shown when hovering over the card), `author` (separate multiple authors with `;`), and `date`. The first image in the file is used as the card cover, and must be a URL.
+* `index.md` is the main case-study page. It sets the heading and order of each case study category (e.g., solar system, exoplanets, etc.), and each category's cards are placed at its `{{{<folder name>}}}` placeholder. Within a category, cards are sorted newest first by `date`.
+* `<author username>-<package name>.md` is the main entry point to adding a new case study and follows the same naming convention used in the rest of this site. You can follow other case study markdown files in this directory (e.g., `sefffal-octofitter.md`) as a template. Its front matter requires `title` and `date` (`YYYY-MM-DD`), and optionally takes a `description` (shown when hovering over the card) and `author` (separate multiple authors with `;`). The first image in the file is used as the card cover, and must be a URL.
 
 
 All in all, to add a new case study:
@@ -73,7 +69,8 @@ All in all, to add a new case study:
 1. Navigate to the appropriate case study category, e.g., `exoplanets`
 1. Copy one of the existing case study markdown files, e.g., `sefffal-octofitter.md` into your own case study file following the same naming convention, i.e., `<author username>-<package>`
 1. Update the content in the new file with your case study text.
-1. Add an entry to `JuliaAstro.github.io/docs/case_studies/<case study category>/config.json` with your new case study filename. Note that trailing commas are not supported in the JSON spec.
+
+To add a new category, create its folder and add a heading and `{{{<folder name>}}}` placeholder for it in `index.md`.
 
 ## Developer documentation
 

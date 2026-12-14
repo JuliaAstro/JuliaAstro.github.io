@@ -1,12 +1,11 @@
 ---
 title: "A differentiable N-body code for transit timing and dynamical modelling - II. Photodynamics"
-id: "langfzac-photodynamics"
 description: "Differentiable transit light curves in Julia."
 author: "[Eric Agol](https://github.com/ericagol); [Zachary Langford](https://github.com/langfzac)"
 date: "2025-05-05"
 ---
 
-Building on [ericagol/NbodyGradient.jl](@ref ericagol-nbodygradient), this team combines transit models from [rodluger/Limbdark.jl](@ref rodluger-limbdark) to create full photodynamic models.
+Building on [ericagol/NbodyGradient.jl](ericagol-nbodygradient.md), this team combines transit models from [rodluger/Limbdark.jl](rodluger-limbdark.md) to create full photodynamic models.
 
 **Package: [langfzac/Photodynamics.jl](https://github.com/langfzac/Photodynamics.jl)**
 

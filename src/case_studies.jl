@@ -5,48 +5,35 @@ const CASE_STUDIES_OUT = joinpath(dirname(@__DIR__), "docs", "src", "case_studie
     page_case_studies(; src = CASE_STUDIES_SRC, out = CASE_STUDIES_OUT)
 
 Render the case studies gallery (`out/index.md`) and one page per case study from `src`.
+Each section folder's cards replace its `{{{folder}}}` placeholder in `src/index.md`.
 """
 function page_case_studies(; src = CASE_STUDIES_SRC, out = CASE_STUDIES_OUT)
     rm(out; recursive = true, force = true)
-    gallery = IOBuffer()
-    for section in ordered_entries(src, isdir)
-        section_dir = joinpath(src, section)
-        title = get(read_config(section_dir), "title", default_title(section))
-        print(gallery, "## ", title, "\n\n")
-        print(gallery, "```@raw html\n<div class=\"transition-grid-card-section\">\n```\n\n")
-        for file in ordered_entries(section_dir, p -> isfile(p) && endswith(p, ".md"))
-            card = write_case_study(joinpath(section_dir, file), joinpath(out, section, file))
-            print(gallery, card_markdown(card))
-        end
-        print(gallery, "```@raw html\n</div>\n```\n\n")
-    end
+    mkpath(out)
     template = joinpath(src, "index.md")
-    index = joinpath(out, "index.md")
-    write(index, edit_url(template, index),
-        replace(read(template, String), "{{{democards}}}" => String(take!(gallery))))
+    index = read(template, String)
+
+    sections = filter(d -> isdir(joinpath(src, d)), readdir(src))
+    placeholders = [m[1] for m in eachmatch(r"\{\{\{(\w+)\}\}\}", index)]
+    if !issetequal(sections, placeholders)
+        throw(ArgumentError("""
+            $template needs a `{{{folder}}}` placeholder for each section folder.
+              Missing: $(join(setdiff(sections, placeholders), ", "))
+              Unknown: $(join(setdiff(placeholders, sections), ", "))"""))
+    end
+
+    for section in sections
+        dir = joinpath(src, section)
+        cards = [write_case_study(joinpath(dir, f), joinpath(out, section, f))
+                 for f in readdir(dir) if endswith(f, ".md")]
+        # Newest first; `sort!` is stable, so ties keep `readdir`'s alphabetical order
+        sort!(cards; by = c -> c.date, rev = true)
+        index = replace(index, "{{{$section}}}" => gallery_markdown(section, cards))
+    end
+
+    write(joinpath(out, "index.md"), edit_url(template, joinpath(out, "index.md")), index)
     return nothing
 end
-
-# Entries of `dir` in its `config.json` order, else case-insensitive alphabetical
-function ordered_entries(dir, keep)
-    entries = filter(e -> keep(joinpath(dir, e)), readdir(dir))
-    order = get(read_config(dir), "order", nothing)
-    isnothing(order) && return sort(entries; by = lowercase)
-    if Set(order) != Set(entries)
-        throw(ArgumentError("""
-            `order` in $(joinpath(dir, "config.json")) must list exactly the entries in that folder.
-              Missing: $(join(setdiff(entries, order), ", "))
-              Unknown: $(join(setdiff(order, entries), ", "))"""))
-    end
-    return order
-end
-
-function read_config(dir)
-    f = joinpath(dir, "config.json")
-    return isfile(f) ? JSON.parsefile(f) : Dict{String, Any}()
-end
-
-default_title(stem) = strip(replace(uppercasefirst(stem), r"[_-]" => " "))
 
 function split_frontmatter(text)
     m = match(r"\A\s*---\R(.*?)\R---[ \t]*\R?"s, text)
@@ -54,42 +41,39 @@ function split_frontmatter(text)
     return something(YAML.load(m[1]), Dict{String, Any}()), chopprefix(text, m.match)
 end
 
+required(meta, key, src) =
+    get(() -> throw(ArgumentError("$src is missing `$key` in its front matter")), meta, key)
+
 edit_url(src, out) = "```@meta\nEditURL = \"$(relpath(src, dirname(out)))\"\n```\n\n"
 
-# Front matter keys follow DemoCards.jl so existing case studies carry over unchanged
 function write_case_study(src, out)
     meta, body = split_frontmatter(read(src, String))
-    stem = splitext(basename(src))[1]
-    id = string(get(meta, "id", stem))
-    title = string(get(meta, "title", default_title(stem)))
-    cover = get(meta, "cover") do
-        m = match(r"^\s*!\[[^\]]*\]\((\S+)\)"m, body)
-        isnothing(m) ? nothing : m[1]
-    end
-    if isnothing(cover)
-        cover = "../assets/logo.svg"
-    elseif !startswith(cover, r"https?://")
-        # Covers render on the index page, where paths relative to the case study would break
-        throw(ArgumentError("cover image in $src must be an http(s) URL, got $cover"))
+    title = string(required(meta, "title", src))
+    date = Date(string(required(meta, "date", src)))
+    # The cover renders on the index page, where paths relative to the case study would break
+    m = match(r"^\s*!\[[^\]]*\]\((\S+)\)"m, body)
+    if isnothing(m) || !startswith(m[1], r"https?://")
+        throw(ArgumentError("the first image in $src is its card cover and must be an http(s) URL"))
     end
 
-    authors = join(filter(!isempty, strip.(split(get(meta, "author", ""), ';'))), ", ")
-    byline = [isempty(authors) ? "" : "By " * authors, string(get(meta, "date", ""))]
-    byline = join(filter(!isempty, byline), " · ")
+    authors = filter(!isempty, strip.(split(get(meta, "author", ""), ';')))
+    byline = isempty(authors) ? string(date) : "By $(join(authors, ", ")) · $date"
 
     mkpath(dirname(out))
-    open(out, "w") do io
-        print(io, edit_url(src, out), "# [", title, "](@id ", id, ")\n\n")
-        isempty(byline) || print(io, "*", byline, "*\n\n")
-        print(io, body)
-    end
+    write(out, edit_url(src, out), "# ", title, "\n\n*", byline, "*\n\n", body)
 
-    return (; id, title, cover,
+    return (; file = basename(src), title, date, cover = m[1],
         description = string(get(meta, "description", title)))
 end
 
+gallery_markdown(section, cards) = string(
+    "```@raw html\n<div class=\"transition-grid-card-section\">\n```\n\n",
+    (card_markdown("$section/$(c.file)", c) for c in cards)...,
+    "```@raw html\n</div>\n```",
+)
+
 # Markup from DemoCards.jl's `transitiongrid` theme, styled by `assets/case_studies.css`
-card_markdown(c) = """
+card_markdown(link, c) = """
     ```@raw html
     <div class="card transition-grid-card">
     <div class="transition-grid-card-cover" style="background-image: url('$(c.cover)')">
@@ -99,13 +83,13 @@ card_markdown(c) = """
     ```@raw html
     </div>
     ```
-    [](@ref $(c.id))
+    []($link)
     ```@raw html
     </div>
     <div class="transition-grid-card-text">
     ```
 
-    [$(c.title)](@ref $(c.id))
+    [$(c.title)]($link)
 
     ```@raw html
     </div>

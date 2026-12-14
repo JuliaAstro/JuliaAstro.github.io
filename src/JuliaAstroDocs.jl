@@ -1,7 +1,8 @@
 module JuliaAstroDocs
 
 using ASDF
-import JSON, YAML
+import YAML
+using Dates: Date
 
 # Just use the underlying `OrderedDict` storing our ecosystem data
 ecosystem() = delete!(load(joinpath(dirname(@__DIR__), "ecosystem.asdf")).metadata, "asdf_library")
