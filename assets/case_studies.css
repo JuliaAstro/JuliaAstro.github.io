@@ -1,3 +1,5 @@
+/* Adapted from DemoCards.jl's transitiongrid theme (MIT): https://github.com/JuliaDocs/DemoCards.jl */
+
 .transition-grid-card-section {
   display: flex;
   flex-direction: row;
