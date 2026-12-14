@@ -6,7 +6,11 @@ projects = ["test", "docs"]
 
 [deps]
 ASDF = "686f71d1-807d-59a4-a860-28280ea06d7b"
+JSON = "682c06a0-de6a-54ab-a142-c8b1cf79cde6"
+YAML = "ddb6d928-2868-570f-bddf-ab3f9cf99eb6"
 
 [compat]
 ASDF = "2"
+JSON = "0.21, 1"
+YAML = "0.4"
 julia = "1.10"

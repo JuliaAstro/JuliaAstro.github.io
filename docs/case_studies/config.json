@@ -1,6 +1,4 @@
 {
-    "template": "index.md",
-    "theme": "transitiongrid",
     "order": [
         "solar_system",
         "exoplanets",

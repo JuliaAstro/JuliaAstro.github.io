@@ -60,12 +60,12 @@ JuliaAstro.github.io/docs/case_studies/
 └── ...
 ```
 
-Above is an example entry in the `exoplanets` section of the case studies page, which follows the same structure recommended in the [DemoCards.jl documentation](https://democards.juliadocs.org/stable/quickstart/). To summarize:
+Above is an example entry in the `exoplanets` section of the case studies page, which `JuliaAstroDocs.page_case_studies` (in `src/case_studies.jl`) turns into the gallery at build time. To summarize:
 
-* `index.md` is the main case-study page that all case study cards are displayed in
-* The top-level `config.json` sets the card theme and order that each case study category (e.g., solar system, exoplanets, etc.) appears.
+* `index.md` is the main case-study page that all case study cards are displayed in, at its `{{{democards}}}` placeholder
+* The top-level `config.json` sets the order that each case study category (e.g., solar system, exoplanets, etc.) appears.
 * The second-level `config.json` sets the order that each case study within a given category will appear in
-* `<author username>-<package name>.md` is the main entry point to adding a new case study and follows the same naming convention used in the rest of this site. You can follow other case study markdown files in this directory (e.g., `sefffal-octofitter.md`) as a template.
+* `<author username>-<package name>.md` is the main entry point to adding a new case study and follows the same naming convention used in the rest of this site. You can follow other case study markdown files in this directory (e.g., `sefffal-octofitter.md`) as a template. Its front matter supports `title`, `id`, `description` (shown when hovering over the card), `author` (separate multiple authors with `;`), and `date`. The first image in the file is used as the card cover, and must be a URL.
 
 
 All in all, to add a new case study:
@@ -114,10 +114,10 @@ julia --proj=docs/
 
 julia> using LiveServer
 
-julia> servedocs(; include_dirs=["src/", "docs/case_studies/"], skip_files=["docs/src/comparison.md", "docs/src/ecosystem.md"], launch_browser=true)
+julia> servedocs(; include_dirs=["src/", "docs/case_studies/"], skip_dirs=["docs/src/case_studies/"], skip_files=["docs/src/comparison.md", "docs/src/ecosystem.md"], launch_browser=true)
 ```
 
-The `include_dirs` arg allows our internal Revise worklow to pick up changes in `src/JuliaAstro.jl` automatically, and the `skip_files` arg keeps Documenter.jl from falling into an infinite loop as `docs/make.jl` watches for changes to our markdown files.
+The `include_dirs` arg allows our internal Revise worklow to pick up changes in `src/JuliaAstro.jl` automatically, and the `skip_dirs` and `skip_files` args keep Documenter.jl from falling into an infinite loop on the markdown that `docs/make.jl` generates.
 
 > [!TIP]
 > If just making simple markdown changes, you can shorten the build time between edits by commenting out the call to `MultiDocumenter.make` in [`docs/make.jl`](https://github.com/JuliaAstro/JuliaAstro.github.io/blob/main/docs/make.jl). This disables the MultiDocumenter.jl repo-cloning and top navbar build process, and can be done without needing to restart your `LiveServer` session.
