@@ -187,6 +187,7 @@
 <url><loc>https://JuliaAstro.org/SPICE/stable/executables/</loc></url>
 <url><loc>https://JuliaAstro.org/SkyCoords/stable/</loc></url>
 <url><loc>https://JuliaAstro.org/SkyCoords/stable/api/</loc></url>
+<url><loc>https://JuliaAstro.org/SkyCoords/stable/examples/obs_planning/</loc></url>
 <url><loc>https://JuliaAstro.org/SolarPosition/stable/</loc></url>
 <url><loc>https://JuliaAstro.org/SolarPosition/stable/contributing/</loc></url>
 <url><loc>https://JuliaAstro.org/SolarPosition/stable/deltat/</loc></url>
