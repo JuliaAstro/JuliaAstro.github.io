@@ -5,7 +5,7 @@
 )</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">OrderedCollections.OrderedDict{String, Any} with 3 entries:
   "field_1" =&gt; [5, 6, 7, 8]
   "field_2" =&gt; ["up", "down", "left", "right"]
-  "field_3" =&gt; OrderedDict{String, Vector}("field_3a"=&gt;["apple", "orange", "pea…</code></pre><p>ASDF.jl is registered with <a href="https://juliaio.github.io/FileIO.jl/stable/">FileIO.jl</a>, so this data can be written to the ASDF file format with the generic <a href="api/#FileIO.save"><code>save</code></a> function:</p><pre><code class="language-julia hljs">save("intro.asdf", af_payload)</code></pre><p>The saved file contains the following human-readable contents:</p><details class="admonition is-details" id="View-file-af0680596d43fdaf"><summary class="admonition-header">View file<a class="admonition-anchor" href="#View-file-af0680596d43fdaf" title="Permalink"></a></summary><div class="admonition-body"><pre><code class="language-julia hljs">read("intro.asdf", String) |&gt; print</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">#ASDF 1.0.0
+  "field_3" =&gt; OrderedDict{String, Vector}("field_3a"=&gt;["apple", "orange", "pea…</code></pre><p>ASDF.jl is registered with <a href="https://juliaio.github.io/FileIO.jl/stable/">FileIO.jl</a>, so this data can be written to the ASDF file format with the generic <a href="api/#FileIO.save"><code>save</code></a> function:</p><pre><code class="language-julia hljs">save("intro.asdf", af_payload)</code></pre><p>The saved file contains the following human-readable contents:</p><details class="admonition is-details" id="View-file-8cac024d11fda85f"><summary class="admonition-header">View file<a class="admonition-anchor" href="#View-file-8cac024d11fda85f" title="Permalink"></a></summary><div class="admonition-body"><pre><code class="language-julia hljs">read("intro.asdf", String) |&gt; print</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">#ASDF 1.0.0
 #ASDF_STANDARD 1.6.0
 # This is an ASDF file &lt;https://asdf-standard.readthedocs.io/&gt;
 %YAML 1.1
@@ -35,7 +35,7 @@ asdf_library: !core/software-1.0.0
   name: "ASDF.jl"
   author: "Erik Schnetter &lt;schnetter@gmail.com&gt;"
   homepage: "https://github.com/JuliaAstro/ASDF.jl"
-  version: "2.2.1"
+  version: "2.3.0"
 ...</code></pre></div></details><p>which can be loaded back with FileIO.jl's generic <a href="api/#FileIO.load"><code>load</code></a> function:</p><pre><code class="language-julia hljs">af = load("intro.asdf")</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">intro.asdf
 ├─ field_1::Vector{Int64} | shape = (4,)
 ├─ field_2::Vector{String} | shape = (4,)
@@ -46,7 +46,7 @@ asdf_library: !core/software-1.0.0
    ├─ name::String | ASDF.jl
    ├─ author::String | Erik Schnetter &lt;schnetter@gmail.com&gt;
    ├─ homepage::String | https://github.com/JuliaAstro/ASDF.jl
-   └─ version::String | 2.2.1
+   └─ version::String | 2.3.0
 </code></pre><p><code>load</code> keeps the file open so that array data can be read on demand. Call <code>close(af)</code> when done, or use <a href="api/#FileIO.loadstreaming"><code>loadstreaming</code></a> with a <code>do</code> block to close it automatically.</p><p>This is stored as an <a href="api/#ASDF.ASDFFile"><code>ASDF.ASDFFile</code></a>. To change the number of rows shown, pass this object to <a href="api/#ASDF.info-Tuple{IO, ASDF.ASDFFile}"><code>ASDF.info</code></a>:</p><pre><code class="language-julia hljs">ASDF.info(af; max_rows = 3)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">intro.asdf
 ├─ field_1::Vector{Int64} | shape = (4,)
 ├─ field_2::Vector{String} | shape = (4,)
@@ -54,7 +54,7 @@ asdf_library: !core/software-1.0.0
  50
  60
  70
- 80</code></pre><p>The convenience syntax can also be used to save the modified <code>ASDF.ASDFFile</code> object directly:</p><pre><code class="language-julia hljs">save("intro_modified.asdf", af)</code></pre><details class="admonition is-details" id="View-file-39b3c0a209756c08"><summary class="admonition-header">View file<a class="admonition-anchor" href="#View-file-39b3c0a209756c08" title="Permalink"></a></summary><div class="admonition-body"><pre><code class="language-julia hljs">read("intro_modified.asdf", String) |&gt; print</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">#ASDF 1.0.0
+ 80</code></pre><p>The convenience syntax can also be used to save the modified <code>ASDF.ASDFFile</code> object directly:</p><pre><code class="language-julia hljs">save("intro_modified.asdf", af)</code></pre><details class="admonition is-details" id="View-file-9a52726591c5a782"><summary class="admonition-header">View file<a class="admonition-anchor" href="#View-file-9a52726591c5a782" title="Permalink"></a></summary><div class="admonition-body"><pre><code class="language-julia hljs">read("intro_modified.asdf", String) |&gt; print</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">#ASDF 1.0.0
 #ASDF_STANDARD 1.6.0
 # This is an ASDF file &lt;https://asdf-standard.readthedocs.io/&gt;
 %YAML 1.1
@@ -84,7 +84,7 @@ asdf_library: !core/software-1.0.0
   name: "ASDF.jl"
   author: "Erik Schnetter &lt;schnetter@gmail.com&gt;"
   homepage: "https://github.com/JuliaAstro/ASDF.jl"
-  version: "2.2.1"
+  version: "2.3.0"
 ...</code></pre></div></details><h2 id="Array-storage"><a class="docs-heading-anchor" href="#Array-storage">Array storage</a><a id="Array-storage-1"></a><a class="docs-heading-anchor-permalink" href="#Array-storage" title="Permalink"></a></h2><p>A vector is written inline as a YAML list. Wrapping an array of any number of dimensions in an <a href="api/#ASDF.NDArrayWrapper"><code>ASDF.NDArrayWrapper</code></a> writes it as an ASDF ndarray, which records its datatype and shape; any array that is not a vector, including a 0-dimensional one, must be wrapped. The <code>inline = true</code> keyword stores a wrapped array as nested YAML lists, which needs at least one dimension and boolean, integer, or float elements. A wrapped array is stored as a binary block via the <code>inline = false</code> keyword (default), which can be further optimized by specifying a supported <a href="api/#ASDF.Compression">compression algorithm</a> to use via the <code>compression</code> keyword:</p><pre><code class="language-julia hljs">af_payload = OrderedDict(
     "meta" =&gt; OrderedDict("my" =&gt; OrderedDict("nested" =&gt; "metadata")),
     "data" =&gt; ASDF.NDArrayWrapper([1, 2, 3, 4]; compression = ASDF.C_Bzip2)
@@ -101,8 +101,8 @@ af = load("intro_compressed.asdf")</code></pre><pre class="documenter-example-ou
    ├─ name::String | ASDF.jl
    ├─ author::String | Erik Schnetter &lt;schnetter@gmail.com&gt;
    ├─ homepage::String | https://github.com/JuliaAstro/ASDF.jl
-   └─ version::String | 2.2.1
-</code></pre><details class="admonition is-details" id="View-file-b3c3aa0613a2bbd7"><summary class="admonition-header">View file<a class="admonition-anchor" href="#View-file-b3c3aa0613a2bbd7" title="Permalink"></a></summary><div class="admonition-body"><pre><code class="language-julia-repl hljs">julia&gt; read("intro_compressed.asdf", String) |&gt; print
+   └─ version::String | 2.3.0
+</code></pre><details class="admonition is-details" id="View-file-4156100a307aae24"><summary class="admonition-header">View file<a class="admonition-anchor" href="#View-file-4156100a307aae24" title="Permalink"></a></summary><div class="admonition-body"><pre><code class="language-julia-repl hljs">julia&gt; read("intro_compressed.asdf", String) |&gt; print
 #ASDF 1.0.0
 #ASDF_STANDARD 1.6.0
 # This is an ASDF file &lt;https://asdf-standard.readthedocs.io/&gt;
@@ -123,10 +123,10 @@ asdf_library: !core/software-1.0.0
   name: "ASDF.jl"
   author: "Erik Schnetter &lt;schnetter@gmail.com&gt;"
   homepage: "https://github.com/JuliaAstro/ASDF.jl"
-  version: "2.2.1"
+  version: "2.3.0"
 ...
 �BLK0   f�0xj�sq���r#ASDF BLOCK INDEX
 %YAML 1.1
 ---
 [463,]
-...</code></pre></div></details><p>Using <code>NDArrayWrapper</code> allows for the wrapped data to be lazily accessed as a strided view. To access the underlying data, use the <code>[]</code> (dereference) syntax:</p><pre><code class="language-julia hljs">af["data"][] == [1, 2, 3, 4]</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">true</code></pre><h2 id="Tagged-objects"><a class="docs-heading-anchor" href="#Tagged-objects">Tagged objects</a><a id="Tagged-objects-1"></a><a class="docs-heading-anchor-permalink" href="#Tagged-objects" title="Permalink"></a></h2><p>Packages can extend <a href="api/#ASDF.to_tree-Tuple{Any}"><code>ASDF.to_tree</code></a> to serialize their own Julia types wherever they occur in a larger ASDF document. See <a href="custom-types/#Custom-Julia-types">Custom Julia types</a> for the conversion contract and an example combining a custom metadata object with a binary array.</p></article><nav class="docs-footer"><a class="docs-footer-nextpage" href="examples/jwst/">JWST »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label></p><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div><p></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Monday 14 December 2026 16:06">Monday 14 December 2026</span>. Using Julia version 1.12.7.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></HTML>
+...</code></pre></div></details><p>Using <code>NDArrayWrapper</code> allows for the wrapped data to be lazily accessed as a strided view. To access the underlying data, use the <code>[]</code> (dereference) syntax:</p><pre><code class="language-julia hljs">af["data"][] == [1, 2, 3, 4]</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">true</code></pre><h2 id="Tagged-objects"><a class="docs-heading-anchor" href="#Tagged-objects">Tagged objects</a><a id="Tagged-objects-1"></a><a class="docs-heading-anchor-permalink" href="#Tagged-objects" title="Permalink"></a></h2><p>Packages can extend <a href="api/#ASDF.to_tree-Tuple{Any}"><code>ASDF.to_tree</code></a> to serialize their own Julia types wherever they occur in a larger ASDF document. See <a href="custom-types/#Custom-Julia-types">Custom Julia types</a> for the conversion contract and an example combining a custom metadata object with a binary array.</p></article><nav class="docs-footer"><a class="docs-footer-nextpage" href="examples/jwst/">JWST »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label></p><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div><p></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Monday 21 December 2026 19:35">Monday 21 December 2026</span>. Using Julia version 1.12.7.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></HTML>
